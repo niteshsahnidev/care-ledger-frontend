@@ -1,72 +1,56 @@
 # CareLedger Frontend
 
-React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + shadcn/ui (Radix) web application for CareLedger.
+Web app built with React 19, TypeScript, Vite, Tailwind CSS, and shadcn/ui.
 
 ## Prerequisites
 
-- **Node.js** `>= 22.12` (recommended: Node 22 LTS)
-- **npm** `>= 10`
-- Running CareLedger backend API (see [../backend/README.md](../../backend/README.md))
+- Node.js `>= 22.12`
+- npm `>= 10`
+- Running CareLedger backend API
 
-## Setup & Run Locally
+## Setup
 
-1. **Install dependencies:**
-   ```bash
-   cd frontend/care-ledger
-   npm install
-   ```
+```bash
+cd frontend/care-ledger
+npm install
+cp .env.example .env
+```
 
-2. **Create your `.env` file:**
-   ```bash
-   cp .env.example .env
-   ```
-   Confirm `VITE_API_BASE_URL` points to your running backend:
-   ```env
-   VITE_API_BASE_URL=http://localhost:4000/api/v1
-   ```
-   The app fails fast if `VITE_API_BASE_URL` is not set.
+Set the API URL in `.env`:
 
-3. **Start the dev server:**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` and sign in with the Super Admin email and password configured in `backend/.env`.
+```env
+VITE_API_BASE_URL=http://localhost:4000/api/v1
+```
+
+Start the dev server:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173`.
 
 ## Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start Vite dev server with HMR |
-| `npm run lint` | Run ESLint across `src/` |
-| `npm run build` | Type-check (`tsc -b`) and build production bundle to `dist/` |
-| `npm run preview` | Preview the production build locally |
+| `npm run dev` | Start Vite dev server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Preview production build |
 
-## Project Structure
+## Structure
 
 ```text
 src/
-├── api/           # Axios client with in-memory access token & silent cookie refresh
+├── api/           # Axios client and token refresh
 ├── components/
-│   ├── layout/    # AppShell (responsive sidebar, mobile drawer, user menu)
-│   ├── shared/    # FormDrawer, ConfirmDialog, Combobox, PermissionGate, StateViews
-│   └── ui/        # shadcn/ui (Radix) primitives
-├── context/       # AuthContext (user, isSuperAdmin, hasPermission)
-├── features/
-│   ├── auth/      # Login, ForgotPassword, ResetPassword, ChangePasswordDialog
-│   ├── dashboard/ # Overview KPIs, charts, overdue queue, clinician workload
-│   ├── visits/    # Visit table, filters, schedule drawer, detail sheet, CSV export
-│   ├── patients/  # Patient directory & CRUD drawer
-│   ├── clinicians/# Clinician directory & CRUD drawer
-│   ├── audit/     # Activity log, filters, CSV export
-│   ├── users/     # Team member directory, invite/resend cooldown, Super Admin toggle
-│   └── roles/     # Roles table & module permission matrix drawer
+│   ├── layout/    # AppShell (sidebar, top bar, account menu)
+│   ├── shared/    # FormDrawer, ConfirmDialog, Combobox, TruncatedText, StateViews
+│   └── ui/        # shadcn/ui components
+├── context/       # AuthContext
+├── features/      # auth, dashboard, visits, patients, clinicians, audit, users, roles
 ├── hooks/         # useDebouncedValue
-├── lib/           # constants & utilities
-└── types/         # Shared API DTO types
+├── lib/
+└── types/
 ```
-
-## Notes
-
-- All selects, searchable pickers, forms, and delete confirmations use shadcn/ui components (`Select`, `Popover` + `Command`, `Sheet`, `AlertDialog`) — no native HTML `<select>` or browser `confirm`/`alert` dialogs.
-- Navigation links, routes, and table action columns are gated dynamically by the signed-in user's permissions (`isSuperAdmin` bypasses granular checks).
-- Search inputs are debounced (`300ms`) and cancel superseded requests via `AbortSignal`.
